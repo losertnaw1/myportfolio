@@ -184,14 +184,29 @@ describe("Main Portfolio Page Sections", () => {
     expect(telemetryBar).toHaveTextContent(/10ms/i);
   });
 
-  it("renders illuminated career timeline rail inside ExperienceSection", () => {
+  it("renders illuminated career timeline rail with nodes mathematically centered on the vertical line", () => {
     render(
       <LanguageProvider>
         <ExperienceSection />
       </LanguageProvider>
     );
 
-    expect(screen.getByTestId("career-timeline-rail")).toBeInTheDocument();
+    const rail = screen.getByTestId("career-timeline-rail");
+    expect(rail).toBeInTheDocument();
+    expect(rail.className).toContain("md:pl-10");
+    expect(rail.className).not.toContain("space-y-8");
+
+    const line = screen.getByTestId("career-timeline-line");
+    expect(line.className).toContain("left-3");
+    expect(line.className).toContain("-translate-x-1/2");
+
+    const nodes = screen.getAllByTestId("career-timeline-node");
+    expect(nodes).toHaveLength(portfolioData.featuredProjects.length);
+    for (const node of nodes) {
+      // md:pl-10 (2.5rem) - left-7 (1.75rem) = left-3 (0.75rem), matching line center exactly
+      expect(node.className).toContain("-left-7");
+      expect(node.className).toContain("-translate-x-1/2");
+    }
   });
 
   it("renders SideProjectsPreview with cover screenshots, metrics, and deep links to /side-projects", () => {

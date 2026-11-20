@@ -54,12 +54,13 @@ export function ExperienceSection(): React.JSX.Element {
 
         <div
           data-testid="career-timeline-rail"
-          className="relative mt-10 space-y-8 md:pl-10"
+          className="relative mt-10 flex flex-col gap-8 md:pl-10"
         >
           {/* Illuminated Vertical Career Timeline Rail */}
           <div
+            data-testid="career-timeline-line"
             aria-hidden="true"
-            className="pointer-events-none absolute top-3 bottom-3 left-3 hidden w-px bg-gradient-to-b from-emerald-400 via-sky-500/60 to-slate-800 md:block"
+            className="pointer-events-none absolute top-9 bottom-3 left-3 hidden w-0.5 -translate-x-1/2 bg-gradient-to-b from-emerald-400 via-sky-500/60 to-slate-800 md:block"
           />
 
           {portfolioData.featuredProjects.map((project) => {
@@ -68,8 +69,9 @@ export function ExperienceSection(): React.JSX.Element {
               <div key={project.id} className="relative">
                 {/* Chronological Glowing Node */}
                 <span
+                  data-testid="career-timeline-node"
                   aria-hidden="true"
-                  className={`absolute top-7 -left-[33px] hidden h-4 w-4 items-center justify-center rounded-full border md:flex ${
+                  className={`absolute top-7 -left-7 hidden h-4 w-4 -translate-x-1/2 items-center justify-center rounded-full border md:flex ${
                     isAutomation
                       ? "border-emerald-400 bg-emerald-950 shadow-[0_0_12px_rgba(16,185,129,0.7)]"
                       : "border-sky-400/70 bg-slate-950"
